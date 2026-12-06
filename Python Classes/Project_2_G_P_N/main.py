@@ -14,7 +14,7 @@ while (user_number != random_number):
         print("Lower Number Please")
         guesses += 1
         
-    elif(user_number < random_number):
+    else:
         print("Higher Number Please")
         guesses += 1
     

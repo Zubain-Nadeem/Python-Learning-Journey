@@ -10,4 +10,4 @@ def grater(a , b):
     return b
 
 
-print(reduce(grater , l))
+print(reduce(grater , l ))

@@ -1,5 +1,6 @@
 
 expenses = []
+expense_id = 0
 
 def show_menu():
     print('''
@@ -15,11 +16,13 @@ def show_menu():
         ''')
 
 def add_expense():
+    global expense_id
     expense_title = input("Enter Your Expense Title : (e.g: Lunch) : ").capitalize()
     amount = int(input("Enter Expense Amount : (e.g: 500) : "))
     category = input("Enter Category : (e.g: Food) : ").capitalize()
-
+    expense_id += 1
     expense_details = {
+        "ID" : expense_id,
         "Title" : expense_title,
         "Amount" : amount,
         "Category" : category
@@ -36,6 +39,7 @@ def view_expenses():
     else:
         print("===== All Expenses =====")
         for expense in expenses:
+            print(f'ID : {expense["ID"]}')
             print(f'Title : {expense["Title"]}')
             print(f'Amount : {expense["Amount"]}')
             print(f'Category : {expense["Category"]}')
@@ -44,88 +48,105 @@ def view_expenses():
 
 def search_expenses():
 
-    enter_title = input("Enter The Expense Title : ").capitalize()
-    expense_found = False
+    try:
+        enter_id = int(input("Enter The Expense ID : "))
+        expense_found = False
 
-    for expense in expenses:
-        existing_expense_title = expense["Title"]
-        if(enter_title == existing_expense_title):
-            print("Expense Record Found!")
-            print(f'Title : {expense["Title"]}')
-            print(f'Amount : {expense["Amount"]}')
-            print(f'Category : {expense["Category"]}')
-            expense_found = True
-            break
+        for expense in expenses:
+            existing_expense_id = expense["ID"]
+            if(enter_id == existing_expense_id):
+                print("Expense Record Found!")
+                print(f'ID : {expense["ID"]}')
+                print(f'Title : {expense["Title"]}')
+                print(f'Amount : {expense["Amount"]}')
+                print(f'Category : {expense["Category"]}')
+                expense_found = True
+                break
 
-    if not expense_found:
-        print("Expenses Not Found !")
+        if not expense_found:
+            print("Expenses Not Found !")
+    
+    except ValueError:
+        print("ID Must Be in Number")
 
 def update_expense():
-    enter_title = input("Enter The Expense Title : ").capitalize()
-    expense_found = False
     
-    for expense in expenses:
-        existing_expense_title = expense["Title"]
-        if(enter_title == existing_expense_title):
-            print("Expense Record Found!")
-            print(f'Title : {expense["Title"]}')
-            print(f'Amount : {expense["Amount"]}')
-            print(f'Category : {expense["Category"]}')
-            expense_found = True
+    try:
+        enter_id = int(input("Enter The Expense ID : "))
+        expense_found = False
+        
+        for expense in expenses:
+            existing_expense_id = expense["ID"]
+            if(enter_id == existing_expense_id):
+                print("Expense Record Found!")
+                print(f'ID : {expense["ID"]}')
+                print(f'Title : {expense["Title"]}')
+                print(f'Amount : {expense["Amount"]}')
+                print(f'Category : {expense["Category"]}')
+                expense_found = True
 
-            print('''
-                - 1 — Title
-                - 2 — Amount
-                - 3 — Category''')
+                print('''
+                    - 1 — Title
+                    - 2 — Amount
+                    - 3 — Category''')
 
-            while True:
-                try:
-                    enter_option = int(input("Enter option That You Want To Update : Write Option in Number (E.g: 1) : "))
-                    if(enter_option == 1):
-                        new_title = input("Enter New Title : ").capitalize()
-                        expense["Title"] = new_title
-                        print("Title Updated")
+                while True:
+                    try:
+                        enter_option = int(input("Enter option That You Want To Update : Write Option in Number (E.g: 1) : "))
+                        if(enter_option == 1):
+                            new_title = input("Enter New Title : ").capitalize()
+                            expense["Title"] = new_title
+                            print("Title Updated")
 
-                    elif(enter_option == 2):
-                        new_amount = int(input("Enter New Amount : "))
-                        expense["Amount"] = new_amount
-                        print("Amount Updated")
+                        elif(enter_option == 2):
+                            new_amount = int(input("Enter New Amount : "))
+                            expense["Amount"] = new_amount
+                            print("Amount Updated")
 
-                    elif(enter_option == 3):
-                        new_category = input("Enter New Category : ").capitalize()
-                        expense["Category"] = new_category
-                        print("Category Updated")
+                        elif(enter_option == 3):
+                            new_category = input("Enter New Category : ").capitalize()
+                            expense["Category"] = new_category
+                            print("Category Updated")
 
-                    else:
-                        print("Invalid Option")
+                        else:
+                            print("Invalid Option")
+                            continue
+
+                        break
+
+                    except ValueError:
+                        print("Please Write The correct Value.")
                         continue
+                    
+        if not expense_found:
+            print("Expenses Not Found !")
+            
+    except ValueError:
+        print("ID Must Be In Number.")
 
-                    break
 
-                except ValueError:
-                    print("Please Wirte The correct Value.")
-                    continue
-
-
-    if not expense_found:
-        print("Expenses Not Found !")
 
 def delete_expense():
-    enter_title = input("Enter Title : ").capitalize()
-    expense_found = False
+    try:
+        enter_id = int(input("Enter ID : "))
+        expense_found = False
 
-    for expense in expenses:
-        existing_titles = expense["Title"]
-        if(enter_title == existing_titles):
-            print("Expense Found !")
-            delete_expense_title = expense["Title"]
-            expenses.remove(expense)
-            print(f'Expense {delete_expense_title} is Deleted !')
-            expense_found = True
-            break
+        for expense in expenses:
+            existing_ids = expense["ID"]
+            if(enter_id == existing_ids):
+                print("Expense Found !")
+                delete_expense_id = expense["ID"]
+                expenses.remove(expense)
+                print(f'Expense with this id: {delete_expense_id} is Deleted !')
+                expense_found = True
+                break
+            
+        if not expense_found:
+            print("Expense Not Found!")
+            
+    except ValueError:
+        print("ID Must Be In Number.")
 
-    if not expense_found:
-        print("Expense Not Found!")
         
 def total_expense():
     
@@ -136,8 +157,8 @@ def total_expense():
         
         for expense in expenses:
             total = total + expense["Amount"]
-    print(f'Total Expenses : {len(expenses)}')
-    print(f'Total Amount : {total}' )
+        print(f'Total Expenses : {len(expenses)}')
+        print(f'Total Amount : {total}' )
 def expense_tracker():
 
     while True:

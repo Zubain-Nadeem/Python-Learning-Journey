@@ -1,3 +1,4 @@
+
 expenses = []
 
 def show_menu():
@@ -91,7 +92,7 @@ def update_expense():
                         print("Amount Updated")
 
                     elif(enter_option == 3):
-                        new_category = input("Enter New Cateogry : ").capitalize()
+                        new_category = input("Enter New Category : ").capitalize()
                         expense["Category"] = new_category
                         print("Category Updated")
 
@@ -125,7 +126,18 @@ def delete_expense():
 
     if not expense_found:
         print("Expense Not Found!")
-
+        
+def total_expense():
+    
+    if not expenses:
+        print("Expense Not Found!")
+    else:
+        total = 0
+        
+        for expense in expenses:
+            total = total + expense["Amount"]
+    print(f'Total Expenses : {len(expenses)}')
+    print(f'Total Amount : {total}' )
 def expense_tracker():
 
     while True:
@@ -148,6 +160,9 @@ def expense_tracker():
 
             elif(enter_operator == 5):
                 delete_expense()
+                
+            elif(enter_operator == 6):
+                total_expense()
 
             elif(enter_operator == 7):
                 print("You Exit The Program")

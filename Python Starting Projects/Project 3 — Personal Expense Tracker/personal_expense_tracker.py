@@ -1,6 +1,8 @@
-
+from datetime import datetime
 expenses = []
 expense_id = 0
+now = datetime.now()
+formate_date_time = now.strftime("%Y-%m-%d %H:%M:%S")
 
 def show_menu():
     print('''
@@ -17,6 +19,7 @@ def show_menu():
 
 def add_expense():
     global expense_id
+    global formate_date_time
     expense_title = input("Enter Your Expense Title : (e.g: Lunch) : ").capitalize()
     amount = int(input("Enter Expense Amount : (e.g: 500) : "))
     category = input("Enter Category : (e.g: Food) : ").capitalize()
@@ -25,7 +28,8 @@ def add_expense():
         "ID" : expense_id,
         "Title" : expense_title,
         "Amount" : amount,
-        "Category" : category
+        "Category" : category,
+        "Date" : formate_date_time
     }
 
     expenses.append(expense_details)
@@ -43,6 +47,7 @@ def view_expenses():
             print(f'Title : {expense["Title"]}')
             print(f'Amount : {expense["Amount"]}')
             print(f'Category : {expense["Category"]}')
+            print(f'Date : {expense["Date"]}')
             print("__________________________________")
 
 
@@ -60,6 +65,7 @@ def search_expenses():
                 print(f'Title : {expense["Title"]}')
                 print(f'Amount : {expense["Amount"]}')
                 print(f'Category : {expense["Category"]}')
+                print(f'Date : {expense["Date"]}')
                 expense_found = True
                 break
 
@@ -83,6 +89,7 @@ def update_expense():
                 print(f'Title : {expense["Title"]}')
                 print(f'Amount : {expense["Amount"]}')
                 print(f'Category : {expense["Category"]}')
+                print(f'Date : {expense["Date"]}')
                 expense_found = True
 
                 print('''

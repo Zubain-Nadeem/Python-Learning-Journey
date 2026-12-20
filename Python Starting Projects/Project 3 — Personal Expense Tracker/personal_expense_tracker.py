@@ -1,6 +1,24 @@
+import json
 from datetime import datetime
 expenses = []
 expense_id = 0
+
+def load_expenses():
+    
+    global expenses , expense_id
+    
+    try:
+        with open("expense.json" , "r") as file:
+            expenses = json.load(file)
+            
+            if expenses:
+                expense_id = max(expense["ID"] for expense in expenses)
+            else:
+                expense_id = 0
+                
+            
+    except FileNotFoundError:
+        expenses = []
 
 
 def show_menu():
@@ -21,34 +39,36 @@ def add_expense():
     global expense_id
     now = datetime.now()
     formate_date_time = now.strftime("%Y-%m-%d %H:%M:%S")
+    expense_title = input("Enter Your Expense Title: ").capitalize()
+
     while True:
         try:
-        
-            expense_title = input("Enter Your Expense Title : (e.g: Lunch) : ").capitalize()
-            amount = int(input("Enter Expense Amount : (e.g: 500) : "))
-            category = input("Enter Category : (e.g: Food) : ").capitalize()
-            expense_id += 1
-            
-            if(amount < 0 or amount == 0):
-                print("Invalid Type!")
+            amount = int(input("Enter Expense Amount: "))
+
+            if amount <= 0:
+                print("Amount must be greater than zero!")
                 continue
-             
-            
-            expense_details = {
-                "ID" : expense_id,
-                "Title" : expense_title,
-                "Amount" : amount,
-                "Category" : category,
-                "Date" : formate_date_time
-            }
 
-            expenses.append(expense_details)
-            print("Expenses Added Successfully")
             break
-    
-        except ValueError:
-            print("You are trying to put Invalid Value!")
 
+        except ValueError:
+            print("Please enter a valid number!")
+
+    category = input("Enter Category: ").capitalize()
+
+    expense_id += 1
+
+    expense_details = {
+        "ID": expense_id,
+        "Title": expense_title,
+        "Amount": amount,
+        "Category": category,
+        "Date": formate_date_time
+    }
+
+    expenses.append(expense_details)
+    print("Expenses Added Successfully")
+    save_expenses()
 
 def view_expenses():
 
@@ -120,9 +140,17 @@ def update_expense():
                             print("Title Updated")
 
                         elif(enter_option == 2):
-                            new_amount = int(input("Enter New Amount : "))
-                            expense["Amount"] = new_amount
-                            print("Amount Updated")
+                            while True :
+                                try:
+                                    new_amount = int(input("Enter New Amount : "))
+                                    if (new_amount <= 0):
+                                        print("Number Should be Greatar then Zero")
+                                        continue
+                                    expense["Amount"] = new_amount
+                                    print("Amount Updated")
+                                    break
+                                except ValueError:
+                                    print("Enter a valid number!")
 
                         elif(enter_option == 3):
                             new_category = input("Enter New Category : ").capitalize()
@@ -133,6 +161,7 @@ def update_expense():
                             print("Invalid Option")
                             continue
 
+                        save_expenses()
                         break
 
                     except ValueError:
@@ -160,6 +189,7 @@ def delete_expense():
                 expenses.remove(expense)
                 print(f'Expense with this id: {delete_expense_id} is Deleted !')
                 expense_found = True
+                save_expenses()
                 break
             
         if not expense_found:
@@ -201,7 +231,6 @@ def monthly_report():
                 expense_found = True
                 total = total + expense["Amount"]
                 expense_count += 1
-                print(f'Expense Title | Expense Amount')
                 print(f'{expense["Title"]} | {expense["Amount"]}')
         print(f"Total Expense : {expense_count}")
         print(f"Total Amount : {total}")
@@ -209,6 +238,11 @@ def monthly_report():
             print("Expense Not Found!")
     except ValueError:
         print("Enter month and year in number!")
+        
+        
+def save_expenses():
+    with open("expense.json" , "w") as file:
+        json.dump(expenses , file , indent=4)
         
     
 def expense_tracker():
@@ -254,4 +288,5 @@ def expense_tracker():
 
 
 if __name__ == "__main__":
+    load_expenses()
     expense_tracker()

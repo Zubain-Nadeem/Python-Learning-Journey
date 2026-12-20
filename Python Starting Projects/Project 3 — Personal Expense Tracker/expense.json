@@ -1,0 +1,23 @@
+[
+    {
+        "ID": 1,
+        "Title": "Shopping",
+        "Amount": 7000,
+        "Category": "Cloths",
+        "Date": "2026-12-20 18:58:52"
+    },
+    {
+        "ID": 2,
+        "Title": "Lunch",
+        "Amount": 6500,
+        "Category": "Food",
+        "Date": "2026-12-20 18:59:09"
+    },
+    {
+        "ID": 4,
+        "Title": "New mobile phone",
+        "Amount": 50000,
+        "Category": "Device",
+        "Date": "2026-12-20 20:11:07"
+    }
+]

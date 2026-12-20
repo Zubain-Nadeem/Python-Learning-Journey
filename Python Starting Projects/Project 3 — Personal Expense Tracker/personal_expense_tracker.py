@@ -1,8 +1,7 @@
 from datetime import datetime
 expenses = []
 expense_id = 0
-now = datetime.now()
-formate_date_time = now.strftime("%Y-%m-%d %H:%M:%S")
+
 
 def show_menu():
     print('''
@@ -14,26 +13,41 @@ def show_menu():
         4. Update Expense
         5. Delete Expense
         6. Total Expenses
-        7. Exit
+        7. Monthly expense report
+        8. Exit
         ''')
 
 def add_expense():
     global expense_id
-    global formate_date_time
-    expense_title = input("Enter Your Expense Title : (e.g: Lunch) : ").capitalize()
-    amount = int(input("Enter Expense Amount : (e.g: 500) : "))
-    category = input("Enter Category : (e.g: Food) : ").capitalize()
-    expense_id += 1
-    expense_details = {
-        "ID" : expense_id,
-        "Title" : expense_title,
-        "Amount" : amount,
-        "Category" : category,
-        "Date" : formate_date_time
-    }
+    now = datetime.now()
+    formate_date_time = now.strftime("%Y-%m-%d %H:%M:%S")
+    while True:
+        try:
+        
+            expense_title = input("Enter Your Expense Title : (e.g: Lunch) : ").capitalize()
+            amount = int(input("Enter Expense Amount : (e.g: 500) : "))
+            category = input("Enter Category : (e.g: Food) : ").capitalize()
+            expense_id += 1
+            
+            if(amount < 0 or amount == 0):
+                print("Invalid Type!")
+                continue
+             
+            
+            expense_details = {
+                "ID" : expense_id,
+                "Title" : expense_title,
+                "Amount" : amount,
+                "Category" : category,
+                "Date" : formate_date_time
+            }
 
-    expenses.append(expense_details)
-    print("Expenses Added Successfully")
+            expenses.append(expense_details)
+            print("Expenses Added Successfully")
+            break
+    
+        except ValueError:
+            print("You are trying to put Invalid Value!")
 
 
 def view_expenses():
@@ -166,6 +180,37 @@ def total_expense():
             total = total + expense["Amount"]
         print(f'Total Expenses : {len(expenses)}')
         print(f'Total Amount : {total}' )
+
+def monthly_report():
+    try:
+        enter_month = int(input("Enter a month for expense report (1 - 12) : "))
+        enter_year = int(input("Enter year e.g(2026) : "))
+        expense_found = False
+        total = 0
+        expense_count = 0
+
+        if(enter_month < 1 or enter_month > 12):
+            print("Month must be between 1 and 12")
+            return 
+        
+        for expense in expenses:
+            expense_date = datetime.strptime(
+                expense["Date"] , "%Y-%m-%d %H:%M:%S"
+            )
+            if(enter_month == expense_date.month and enter_year == expense_date.year):
+                expense_found = True
+                total = total + expense["Amount"]
+                expense_count += 1
+                print(f'Expense Title | Expense Amount')
+                print(f'{expense["Title"]} | {expense["Amount"]}')
+        print(f"Total Expense : {expense_count}")
+        print(f"Total Amount : {total}")
+        if expense_found == False :
+            print("Expense Not Found!")
+    except ValueError:
+        print("Enter month and year in number!")
+        
+    
 def expense_tracker():
 
     while True:
@@ -191,8 +236,11 @@ def expense_tracker():
                 
             elif(enter_operator == 6):
                 total_expense()
-
+            
             elif(enter_operator == 7):
+                monthly_report()
+
+            elif(enter_operator == 8):
                 print("You Exit The Program")
                 break
 
